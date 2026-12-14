@@ -1,0 +1,112 @@
+.irr-panel {
+  width: 100%;
+  container-type: inline-size;
+  color: #693e24;
+  font-weight: 900;
+  line-height: 1.2;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.irr-panel * {box-sizing: border-box}
+.irr-board {
+  position: relative;
+  width: min(100%, 560px, 96dvh);
+  aspect-ratio: 560 / 340;
+  margin: auto;
+}
+.irr-scene, .irr-tile > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.irr-grid {
+  position: absolute;
+  inset: 5.88235% 14.28571%;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-rows: repeat(3,minmax(0,1fr));
+}
+.irr-panel button.irr-tile, .irr-panel button.irr-hint {
+  all: unset;
+  display: block;
+  position: relative;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.irr-panel button.irr-tile {
+  width: 100%;
+  height: 100%;
+  border-radius: 14%;
+}
+.irr-rotor {
+  transform-origin: center;
+  transform: rotate(var(--irr-angle));
+  transition: transform .21s cubic-bezier(.2,.68,.32,1.15);
+}
+.irr-water, .irr-flower {opacity: 0}
+.irr-water {transition: opacity .18s}
+.irr-wet .irr-water, .irr-full .irr-water, .irr-won .irr-scene .irr-water {opacity: 1}
+.irr-ripple {animation: irr-flow .68s linear infinite}
+.irr-reverse .irr-ripple {animation-direction: reverse}
+.irr-drop {animation: irr-bob 1.5s ease-in-out infinite alternate}
+.irr-won .irr-bud {opacity: 0}
+.irr-won .irr-flower {
+  opacity: 1;
+  transform-origin: 522px 175px;
+  animation: irr-bloom .75s ease-out both;
+}
+.irr-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(100%, 560px, max(300px,96dvh));
+  margin: auto;
+  height: min(52px,11.3dvh);
+  font-size: clamp(12px,4.45cqw,17px);
+}
+.irr-panel button.irr-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .22em;
+  padding: 0 .68em;
+  height: min(32px,7dvh);
+  border: 2px solid #8f501d;
+  border-radius: 999px;
+  background: linear-gradient(#fff0a0 0 15%,#ffd965 16% 75%,#ffb448 76%);
+  box-shadow: 0 2px 0 #a35c25;
+}
+.irr-hint svg {width: 1.24em; height: 1.24em}
+.irr-panel button:disabled {cursor: default}
+.irr-panel button:enabled:active {transform: translateY(2px)}
+.irr-panel button:focus-visible {outline: 3px solid #006ba1; outline-offset: -2px; z-index: 3}
+.irr-help {animation: irr-hint .76s ease-out; z-index: 2}
+.irr-panel.irr-won button.irr-hint {display: none}
+.irr-won .irr-footer {justify-content: center; color: #467421}
+@media (hover:hover) {
+  .irr-panel button:enabled:hover {filter: brightness(1.09)}
+}
+@media (max-height: 460px) {
+  .irr-footer {font-size: 13px}
+}
+@keyframes irr-flow {
+  to {stroke-dashoffset: -34}
+}
+@keyframes irr-bob {
+  from {transform: translateY(-4px)}
+  to {transform: translateY(2px)}
+}
+@keyframes irr-hint {
+  0%,45% {box-shadow: 0 0 0 3px #ec6818,0 0 0 6px #fffcd5; filter: brightness(1.17)}
+}
+@keyframes irr-bloom {
+  from {transform: scale(.1)}
+  60% {transform: scale(1.1) rotate(-5deg)}
+  78% {transform: scale(.93) rotate(5deg)}
+  to {transform: scale(1)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .irr-panel * {animation: none; transition: none}
+}

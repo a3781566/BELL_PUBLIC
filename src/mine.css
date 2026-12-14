@@ -1,0 +1,202 @@
+.mine-panel {
+  --mine-light: #ffd030;
+  --mine-shine: #fff9a1;
+  --mine-ink: #713a0d;
+  container-type: inline-size;
+  width: 100%;
+  color: #683e25;
+  font-weight: 900;
+  line-height: 1.2;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mine-panel.mine-silver {
+  --mine-light: #48e1ff;
+  --mine-shine: #e4ffff;
+  --mine-ink: #174369;
+}
+.mine-panel * {box-sizing: border-box}
+.mine-score, .mine-tip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(13px,4.4cqw,17px);
+  height: min(38px,10dvh);
+}
+.mine-tip {font-size: clamp(12px,4.4cqw,16px)}
+.mine-score {gap: 1.5cqw; font-variant-numeric: tabular-nums}
+.mine-score > svg {width: 1.38em; height: 1.38em}
+.mine-time {min-width: 2.7em; text-align: left}
+.mine-tally {min-width: 2.4em; text-align: right}
+.mine-track {
+  flex: 1;
+  height: 1em;
+  background: #74452e;
+  border: 2.5px solid #65381e;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.mine-fill {
+  transform-origin: left;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(#c3f377 0 22%, #71d156 24% 72%, #479a45 75%);
+}
+.mine-low {background: linear-gradient(#ffba6d 0 22%, #fa7345 24% 72%, #d34635 75%)}
+.mine-field {
+  position: relative;
+  height: min(324px,76cqw,50dvh);
+  background: #2b243c;
+  border: 3px solid #562f27;
+  border-radius: clamp(11px,3.4cqw,19px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.mine-cave, .mine-spots {position: absolute; inset: 0; width: 100%; height: 100%}
+.mine-lamp {
+  position: absolute;
+  top: 6%;
+  left: 3%;
+  width: min(8%,6dvh);
+  transform-origin: top;
+  animation: mine-sway 3s ease-in-out infinite alternate;
+}
+.mine-lamp svg {display: block; width: 100%; position: relative}
+.mine-lamp::before {
+  content: "";
+  position: absolute;
+  inset: -40% -150% -70%;
+  background: radial-gradient(#ffce5ed1, #ff813237 48%, transparent 70%);
+}
+.mine-spots {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-template-rows: repeat(2,1fr);
+  padding: 5% 10% 4%;
+  pointer-events: none;
+}
+.mine-spots > button.mine-spot {
+  all: unset;
+  position: relative;
+  display: block;
+  border-radius: 24%;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.mine-spots > button.mine-lit {cursor: pointer}
+.mine-spots > button.mine-lit:focus-visible {outline: 2px dashed #fffbca; outline-offset: -1px}
+.mine-spot > .mine-ore, .mine-spot > .mine-rock {
+  position: absolute;
+  left: 0;
+  top: 5%;
+  width: 100%;
+  height: 90%;
+  pointer-events: none;
+  object-fit: contain;
+}
+.mine-spot > .mine-rock {left: 10%; width: 80%; opacity: .95}
+.mine-lit > .mine-rock {opacity: 0}
+.mine-dug > .mine-rock {transform: translateY(16%) scale(.6); opacity: .62}
+.mine-spot > .mine-ore {visibility: hidden}
+.mine-lit > .mine-ore {
+  visibility: visible;
+  filter: drop-shadow(0 0 2px white) drop-shadow(0 0 8px var(--mine-light));
+  animation: mine-bounce .82s ease-in-out infinite alternate;
+}
+.mine-lit::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  background: radial-gradient(var(--mine-light) 0, transparent 65%);
+}
+.mine-lit::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  right: 15%;
+  width: 16%;
+  aspect-ratio: 1;
+  background: #fff;
+  clip-path: polygon(50% 0,64% 36%,100% 50%,64% 63%,50% 100%,36% 63%,0 50%,36% 36%);
+  animation: mine-twinkle .7s infinite alternate;
+}
+.mine-key {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  transform: translateX(-50%);
+  font-size: clamp(11px,3.4cqw,16px);
+  width: 1.67em;
+  aspect-ratio: 1;
+  color: #c5b5bf;
+  background: #35243b;
+  border-radius: 50%;
+  border: 2px solid #806c80;
+}
+.mine-lit .mine-key {
+  color: var(--mine-ink);
+  background: var(--mine-light);
+  border-color: var(--mine-shine);
+  box-shadow: 0 2px 0 #41272e;
+}
+.mine-dug .mine-key {visibility: hidden}
+.mine-pop {
+  position: absolute;
+  inset: 43% 0 auto;
+  text-align: center;
+  pointer-events: none;
+  color: var(--mine-shine);
+  font-size: clamp(16px,5cqw,24px);
+  text-shadow: 0 2px var(--mine-ink),0 -1px var(--mine-ink),2px 0 var(--mine-ink),-2px 0 var(--mine-ink);
+  animation: mine-pop .7s ease-out both;
+  z-index: 2;
+}
+.mine-chip {
+  position: absolute;
+  left: 47%;
+  top: 47%;
+  width: min(8%,1.7dvh);
+  aspect-ratio: .8;
+  border-radius: 40% 60% 20% 10%;
+  background: var(--mine-light);
+  border-top: 4px solid var(--mine-shine);
+  animation: mine-burst .52s ease-out both;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes mine-burst {
+  from {transform: rotate(var(--mine-angle)) translateY(0)}
+  to {transform: rotate(var(--mine-angle)) translateY(11cqw) scale(.1); opacity: 0}
+}
+@keyframes mine-pop {
+  0% {opacity: 0; transform: scale(.65)}
+  20% {opacity: 1; transform: translateY(-45%) scale(1.18)}
+  60% {opacity: 1}
+  100% {opacity: 0; transform: translateY(-155%)}
+}
+@keyframes mine-bounce {
+  from {transform: scale(.91)}
+  to {transform: translateY(-3%) scale(1.01)}
+}
+@keyframes mine-sway {
+  from {transform: rotate(10deg)}
+  to {transform: rotate(-9deg)}
+}
+@keyframes mine-twinkle {
+  from {transform: scale(.48) rotate(-16deg)}
+  to {transform: scale(1.25) rotate(14deg)}
+}
+@media (max-height: 460px) {
+  .mine-spots {padding: 5dvh 11% 3dvh}
+  .mine-key {font-size: 11px}
+  .mine-score, .mine-tip {font-size: 13px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .mine-panel *, .mine-panel *::after {animation: none}
+  .mine-chip, .mine-pop {display: none}
+}

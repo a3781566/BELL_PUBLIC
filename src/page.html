@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#097e9a">
+<title>涵涵的冒险岛</title>
+<link rel="icon" href="{{avatar}}">
+<style>{{css}}</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <filter id="oreColor" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 1 0 0  0 1 0 0 0  1 0 0 0 0  0 0 0 1 0"/></filter>
+  <!-- 按底图原始坐标标出矿山和矿车内的矿石，保留木门、轨道和周围的草地。 -->
+  <clipPath id="ores" clipPathUnits="objectBoundingBox" transform="scale(0.0005980861244 0.0010626992561)">
+    <polygon points="162,449 182,408 186,388 214,381 224,345 249,335 270,318 304,301 344,309 383,322 401,342 445,362 464,394 486,411 506,445 462,463 439,470 411,451 414,362 402,354 291,375 291,406 301,406 301,468 265,478 227,470 185,477"/>
+    <polygon points="362,447 394,427 422,441 425,450 402,456"/>
+    <polygon points="318,401 352,393 354,431 321,433"/>
+    <polygon points="622,400 661,347 673,350 689,323 701,332 723,294 734,310 752,276 766,294 780,262 801,270 832,227 865,268 872,265 884,282 899,278 919,301 930,302 945,325 958,325 974,355 988,354 1025,397 1048,438 1010,467 984,486 955,482 912,506 872,509 856,481 869,467 868,404 881,399 877,379 780,364 748,376 747,390 756,393 751,477 719,474 700,456 682,466 650,453 657,406"/>
+    <polygon points="772,403 816,386 852,405 850,442 815,452 779,445"/>
+  </clipPath>
+</defs></svg>
+<main id="game" aria-label="涵涵的冒险岛">
+  <div id="sea">
+    <div id="world">
+      <img id="island" src="{{island}}" draggable="false" alt="海岛地图，西边是银矿，中央是金矿，北边是风车村，东边是迷雾森林。">
+      <img class="oreLayer" alt="">
+      <div id="effects" aria-hidden="true"></div>
+      <div id="locations"></div>
+      <div id="chess" hidden></div>
+      <button id="boat" data-act="boat" aria-label="大海上的小帆船"></button>
+      <div id="player" aria-hidden="true">
+        <div class="foot"></div><div id="actor"><img alt="" src="{{hero}}" draggable="false"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hud">
+    <div class="health">
+      <button id="profile" data-act="profile" aria-label="探险家资料和恢复爱心">
+        <span class="portrait"><img src="{{avatar}}" alt=""><b id="level"></b></span>
+        <span class="stats"><strong>涵涵</strong><span id="hearts"></span></span>
+      </button>
+      <button class="money" data-act="money" aria-label="金币和采矿">
+        <img src="{{coin}}" alt=""><b id="coins"></b><span id="plus"></span>
+      </button>
+      <button class="armor" data-act="bag" hidden><img src="{{shield}}" alt="护盾"><b id="shields"></b></button>
+    </div>
+    <div id="controls"></div>
+  </div>
+  <button id="quest" data-act="quest">
+    <span id="questMark"></span><span class="questContent"><span><b id="taskType"></b><span id="stage"></span></span><strong id="task"></strong></span><span id="arr"></span>
+  </button>
+  <nav id="dock" aria-label="探险工具">
+    <button data-act="hunt" class="hunt"></button>
+    <button data-act="guide"><img src="{{book}}" alt=""><strong>手册</strong></button>
+    <button data-act="bag"><img src="{{bag}}" alt=""><strong>背包</strong><i hidden></i></button>
+    <button data-act="shop"><img src="{{shop}}" alt=""><strong>商店</strong></button>
+  </nav>
+  <div id="panHint">左右滑动查看全岛</div>
+  <div id="turnHud" hidden></div>
+  <div id="notice" role="status"></div>
+  <div id="overlay" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="title">
+      <header><h1 id="title"></h1><button id="close" aria-label="关闭" data-act="close"></button></header>
+      <div id="content"></div>
+    </section>
+  </div>
+  <div id="celebrate" aria-hidden="true"></div>
+</main>
+<script>window.GameArt={{art}};</script>
+<script>{{js}}</script>
+</body></html>

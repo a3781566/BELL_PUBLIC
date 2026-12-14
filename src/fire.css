@@ -1,0 +1,147 @@
+.fire-panel {
+  container-type: inline-size;
+  width: 100%;
+  color: #683e25;
+  font-weight: 900;
+  line-height: 1.2;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.fire-panel * {box-sizing: border-box}
+.fire-score, .fire-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(38px,10dvh);
+  font-size: clamp(13px,4.4cqw,17px);
+}
+.fire-tip {font-size: clamp(12px,4.4cqw,16px)}
+.fire-score {gap: 1.5cqw; font-variant-numeric: tabular-nums}
+.fire-score > svg {width: 1.38em; height: 1.38em}
+.fire-time {min-width: 2.7em; text-align: left}
+.fire-tally {min-width: 2.4em; text-align: right}
+.fire-track {
+  flex: 1;
+  height: 1em;
+  background: #74452e;
+  border: 2.5px solid #65381e;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.fire-fill {
+  height: 100%;
+  transform-origin: left;
+  border-radius: inherit;
+  background: linear-gradient(#aefaff 0 22%,#44c7fa 24% 72%,#248fc7 75%);
+}
+.fire-low {background: linear-gradient(#ffba6d 0 22%,#fa7345 24% 72%,#d34635 75%)}
+.fire-field {
+  position: relative;
+  height: min(324px,76cqw,50dvh);
+  background: #bde176;
+  border: 3px solid #562f27;
+  border-radius: clamp(11px,3.4cqw,19px);
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='36' viewBox='0 0 32 36'%3E%3Cpath d='M16 2C13 9 3 15 3 22a13 12 0 0 0 26 0C29 15 19 9 16 2Z' fill='%2348cfff' stroke='%23254865' stroke-linejoin='round' stroke-width='3'/%3E%3Cpath d='M5 23Q17 36 27 19Q25 38 8 29Z' fill='%232d95e3'/%3E%3Cpath d='M10 21Q10 19 13 16' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 16 12, pointer;
+}
+.fire-meadow, .fire-target > .fire-flame, .fire-sprout {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fire-slot {
+  position: absolute;
+  translate: -50% -50%;
+  width: 23.5%;
+  height: 32%;
+  pointer-events: none;
+}
+.fire-slot > button.fire-target {
+  all: unset;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+  pointer-events: auto;
+  touch-action: manipulation;
+  border-radius: 36%;
+  -webkit-tap-highlight-color: transparent;
+  animation: fire-pop .28s backwards;
+}
+.fire-slot > .fire-target:focus-visible {outline: 3px dashed #833d21; outline-offset: -2px}
+.fire-target:hover .fire-flame, .fire-target:focus-visible .fire-flame {
+  filter: drop-shadow(0 0 4px #fff);
+}
+.fire-flame {overflow: visible}
+.fire-flicker {
+  transform-origin: 50% 90%;
+  animation: fire-flicker .48s infinite alternate ease-in-out;
+}
+.fire-slot:nth-child(even) .fire-flicker {animation-delay: -.34s}
+.fire-ember {animation: fire-ember .93s infinite ease-out}
+.fire-ember:last-child {animation-delay: -.5s}
+.fire-sprout {animation: fire-pop .37s .1s backwards; transform-origin: 50% 90%}
+.fire-ring {
+  position: absolute;
+  inset: 25%;
+  border: 4px solid #edffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #36b9e7, inset 0 0 6px #36b9e7;
+  animation: fire-ring .42s both ease-out;
+}
+.fire-spray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  right: 50%;
+  bottom: 50%;
+  rotate: var(--fire-a);
+  z-index: 1;
+  animation: fire-spray .55s both ease-out;
+}
+.fire-spray::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+  width: min(2cqw,1.7dvh);
+  aspect-ratio: .8;
+  border: 1.7px solid #2074a4;
+  border-radius: 65% 65% 90% 90%;
+  background: linear-gradient(#fff 20%,#75ecff 32%,#49bcff 85%);
+}
+.fire-paused * {animation-play-state: paused !important}
+@keyframes fire-pop {
+  0% {opacity: 0; scale: .3}
+  75% {opacity: 1; scale: 1.13}
+  100% {scale: 1}
+}
+@keyframes fire-ember {
+  from {opacity: 1}
+  to {opacity: 0; transform: translate(-2px,-13px)}
+}
+@keyframes fire-flicker {
+  from {transform: rotate(-3deg) scale(1.04,.95)}
+  to {transform: rotate(3deg) scale(.97,1.03)}
+}
+@keyframes fire-ring {
+  from {scale: .2}
+  to {scale: 2; opacity: 0}
+}
+@keyframes fire-spray {
+  0% {inset: 50%}
+  55% {opacity: 1}
+  100% {inset: calc(50% - var(--fire-d)); opacity: 0}
+}
+@media (max-height: 460px) {
+  .fire-score, .fire-tip {font-size: 13px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .fire-panel * {animation: none}
+  .fire-ring, .fire-spray {display: none}
+}
